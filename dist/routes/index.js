@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const authRoutes_1 = __importDefault(require("./authRoutes"));
+const waiverRoutes_1 = __importDefault(require("./waiverRoutes"));
+const rentalRoutes_1 = __importDefault(require("./rentalRoutes"));
+const paymentRoutes_1 = __importDefault(require("./paymentRoutes"));
+const adminRoutes_1 = __importDefault(require("./adminRoutes"));
+const passwordResetRoutes_1 = __importDefault(require("./passwordResetRoutes"));
+const router = express_1.default.Router();
+router.use('/auth', authRoutes_1.default);
+router.use('/waiver', waiverRoutes_1.default);
+router.use('/rental', rentalRoutes_1.default);
+router.use('/payment', paymentRoutes_1.default);
+router.use('/admin', adminRoutes_1.default);
+router.use('/password-reset', passwordResetRoutes_1.default);
+exports.default = router;
